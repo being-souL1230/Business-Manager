@@ -1,0 +1,12 @@
+/build
+/output
+/venv
+app.spec
+setup.iss
+.env
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+.DS_Store
+*.log
