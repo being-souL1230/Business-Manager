@@ -343,7 +343,7 @@ class BulkInvoiceEmailDialog:
         self.selected_invoices = []
         
         self.dialog = tk.Toplevel(parent)
-        self.dialog.title("📧 Bulk Invoice Emails")
+        self.dialog.title(" Bulk Invoice Emails")
         self.dialog.geometry("700x500")
         self.dialog.resizable(True, True)
         self.dialog.transient(parent)
@@ -552,7 +552,7 @@ class BulkClientEmailDialog:
         self.selected_clients = set()
         
         self.dialog = tk.Toplevel(parent)
-        self.dialog.title("📧 Bulk Client Emails")
+        self.dialog.title(" Bulk Client Emails")
         self.dialog.geometry("600x500")
         self.dialog.resizable(True, True)
         self.dialog.transient(parent)
@@ -637,7 +637,6 @@ class BulkClientEmailDialog:
                 f"Emails sent successfully: {success}\nFailed: {failed}"
             )
             self.dialog.destroy()
-# ----------------------------------------
 
 class App:
     def __init__(self, root):
@@ -703,7 +702,7 @@ class App:
         ttk.Button(controls_frame, text="Create Invoice", command=self.create_invoice_ui, style='Action.TButton').pack(side='left', padx=5)
         ttk.Button(controls_frame, text="Send Selected", command=self.send_selected_invoice, style='Action.TButton').pack(side='left', padx=5)
 
-        ttk.Button(controls_frame, text="📧 Bulk Email", command=self.bulk_email_ui, style='Action.TButton').pack(side='left', padx=5)
+        ttk.Button(controls_frame, text=" Bulk Email", command=self.bulk_email_ui, style='Action.TButton').pack(side='left', padx=5)
 
         ttk.Button(controls_frame, text="Refresh", command=self.refresh_invoices, style='Action.TButton').pack(side='left', padx=5)
 
@@ -746,13 +745,13 @@ class App:
         features_frame = ttk.LabelFrame(main_frame, text="AI Features")
         features_frame.pack(fill='x', pady=10)
 
-        ttk.Button(features_frame, text="📊 Get Business Insights",
+        ttk.Button(features_frame, text=" Get Business Insights",
                   command=self.generate_business_insights, width=25).pack(pady=5)
 
-        ttk.Button(features_frame, text="✉️ Generate Payment Reminder",
+        ttk.Button(features_frame, text=" Generate Payment Reminder",
                   command=self.generate_payment_reminder, width=25).pack(pady=5)
 
-        ttk.Button(features_frame, text="💡 Smart Recommendations",
+        ttk.Button(features_frame, text=" Smart Recommendations",
                   command=self.generate_smart_recommendations, width=25).pack(pady=5)
 
         results_frame = ttk.LabelFrame(main_frame, text="AI Results")
@@ -768,7 +767,7 @@ class App:
     def generate_business_insights(self):
         invoices = list_invoices()
         if not invoices:
-            messagebox.showinfo("No Data", "Pehle kuch invoices create karo")
+            messagebox.showinfo("No Data", "Create some invoices first")
             return
 
         invoices_data = f"Total Invoices: {len(invoices)}\n\n"
@@ -790,7 +789,7 @@ class App:
         for client, amt in top_clients:
             invoices_data += f"- {client}: ${amt:.2f}\n"
 
-        self.ai_status.config(text="🤖 AI analyzing business data...")
+        self.ai_status.config(text="AI analyzing business data...")
         self.ai_results_text.delete('1.0', tk.END)
         self.ai_results_text.insert('1.0', "Analyzing your business data...\n\n")
 
@@ -803,7 +802,7 @@ class App:
     def generate_payment_reminder(self):
         clients = list_clients()
         if not clients:
-            messagebox.showinfo("No Clients", "Pehle kuch clients add karo")
+            messagebox.showinfo("No Clients", "Create some clients first")
             return
 
         client_dialog = ClientSelectionDialog(self.root, "Select Client for Payment Reminder")
@@ -820,12 +819,12 @@ class App:
         conn.close()
 
         if not pending_invoices:
-            messagebox.showinfo("No Pending Invoices", "Is client ke sab invoices already paid hain")
+            messagebox.showinfo("No Pending Invoices", "All invoices of this client are already paid")
             return
 
         inv_id, amount, due_date = pending_invoices[0]
 
-        self.ai_status.config(text="🤖 AI generating payment reminder...")
+        self.ai_status.config(text=" AI generating payment reminder...")
         self.ai_results_text.delete('1.0', tk.END)
         self.ai_results_text.insert('1.0', "Creating payment reminder...\n\n")
 
@@ -838,10 +837,10 @@ class App:
     def generate_smart_recommendations(self):
         invoices = list_invoices()
         if len(invoices) < 5:
-            messagebox.showinfo("More Data Needed", "Kam se kam 5 invoices hone chahiye recommendations ke liye")
+            messagebox.showinfo("More Data Needed", "At least 5 invoices are needed for recommendations")
             return
 
-        self.ai_status.config(text="🤖 AI generating recommendations...")
+        self.ai_status.config(text="AI generating recommendations...")
         self.ai_results_text.delete('1.0', tk.END)
         self.ai_results_text.insert('1.0', "Generating smart recommendations...\n\n")
 
@@ -865,7 +864,7 @@ Provide 3 actionable business growth recommendations. Be specific and practical.
         self.ai_results_text.delete('1.0', tk.END)
         self.ai_results_text.insert('1.0', f"=== {title} ===\n\n")
         self.ai_results_text.insert('end', results)
-        self.ai_status.config(text="✅ AI analysis complete!")
+        self.ai_status.config(text=" AI analysis complete!")
 
     def bulk_email_ui(self):
         menu = tk.Menu(self.root, tearoff=0)
@@ -1153,7 +1152,7 @@ class InvoiceDialog:
             return
 
         self.desc_entry.delete(0, tk.END)
-        self.desc_entry.insert(0, "🤖 AI generating suggestions...")
+        self.desc_entry.insert(0, " AI generating suggestions...")
 
         def generate_ai_content():
             suggestions = generate_invoice_description_ai(project_name, amount, self.client_name)
@@ -1170,7 +1169,7 @@ class InvoiceDialog:
             return
 
         suggestion_dialog = tk.Toplevel(self.dialog)
-        suggestion_dialog.title("🤖 AI Description Suggestions")
+        suggestion_dialog.title(" AI Description Suggestions")
         suggestion_dialog.geometry("600x400")
 
         ttk.Label(suggestion_dialog, text="Choose a description or create your own:",
@@ -1255,7 +1254,7 @@ def start_main_app():
 
 def admin_login():
     login = tk.Tk()
-    login.title("🔐 Business Manager Login")
+    login.title(" Business Manager Login")
     login.geometry("400x250")
     login.configure(bg="#121212")
     login.resizable(False, False)
@@ -1292,11 +1291,11 @@ def admin_login():
 
     def check_password():
         if entry.get() == ADMIN_PASSWORD:
-            messagebox.showinfo("Access Granted", "Welcome Admin ✅")
+            messagebox.showinfo("Access Granted", "Welcome Admin ")
             login.destroy()
             start_main_app()
         else:
-            messagebox.showerror("Access Denied", "Wrong Password ❌")
+            messagebox.showerror("Access Denied", "Wrong Password ")
             entry.delete(0, tk.END)
 
     btn = tk.Button(
